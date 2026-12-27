@@ -2,7 +2,7 @@ name: Refresh GitHub data
 
 on:
   schedule:
-    - cron: '0 */6 * * *'
+    - cron: '0 12 * * 1'
   push:
     branches: [main]
   workflow_dispatch:
@@ -23,8 +23,8 @@ jobs:
 
       - name: Commit if changed
         run: |
-          if git diff --quiet data/github.json; then
-            echo "No changes to data/github.json"
+          if git diff --quiet -I '"generated_at"' data/github.json; then
+            echo "No real changes to data/github.json"
             exit 0
           fi
           git config user.name "github-actions[bot]"
